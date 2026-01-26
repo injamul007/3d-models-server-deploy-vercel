@@ -86,7 +86,7 @@ async function run() {
     }) 
 
     //? single get api
-    app.get("/models/:id", verifyTokenInMiddleware ,async(req,res) => {
+    app.get("/models/:id" ,async(req,res) => {
       const modelId = req.params.id
       const query = {_id: new ObjectId(modelId)}
       const result = await modelCollection.findOne(query)
@@ -101,7 +101,7 @@ async function run() {
     })
 
     //? Update method api
-    app.put("/models/:id", async(req,res) => {
+    app.put("/models/:id", verifyTokenInMiddleware, async(req,res) => {
       const modelId = req.params.id;
       const newModel = req.body
       const query = {_id: new ObjectId(modelId)}
@@ -111,10 +111,10 @@ async function run() {
       const options = {}
       const result = await modelCollection.updateOne(query, update, options)
       res.send(result);
-    })
+    }) 
 
     //?Delete method api
-    app.delete("/models/:id", async(req,res) => {
+    app.delete("/models/:id", verifyTokenInMiddleware, async(req,res) => {
       const modelId = req.params.id
       const query = {_id: new ObjectId(modelId)}
       const result = await modelCollection.deleteOne(query)
